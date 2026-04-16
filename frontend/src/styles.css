@@ -1,0 +1,246 @@
+:root {
+  --bg-1: #0c1b1a;
+  --bg-2: #183f3f;
+  --panel: rgba(15, 30, 30, 0.72);
+  --line: rgba(180, 228, 220, 0.2);
+  --text: #ecfff8;
+  --muted: #9ec0b8;
+  --good: #4be37f;
+  --bad: #f05252;
+  --accent: #ffd166;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(255, 209, 102, 0.2), transparent 30%),
+    radial-gradient(circle at 80% 10%, rgba(75, 227, 127, 0.2), transparent 35%),
+    linear-gradient(150deg, var(--bg-1), var(--bg-2));
+  min-height: 100vh;
+}
+
+.layout {
+  width: min(1320px, 94vw);
+  margin: 24px auto;
+  display: grid;
+  gap: 18px;
+  animation: rise 0.6s ease;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 22px;
+  background: var(--panel);
+  backdrop-filter: blur(6px);
+}
+
+.kicker {
+  margin: 0;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+h1 {
+  margin: 6px 0 0;
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+}
+
+.legend {
+  display: flex;
+  gap: 14px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.dot.good {
+  background: var(--good);
+}
+
+.dot.defective {
+  background: var(--bad);
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 12px 20px;
+  border-radius: 12px;
+}
+
+.cam-selector {
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Space Grotesk', sans-serif;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+button.active {
+  background: var(--accent);
+  color: var(--bg-1);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.toggle {
+  background: rgba(240, 82, 82, 0.16);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.toggle.active {
+  background: rgba(75, 227, 127, 0.14);
+  border-color: var(--good);
+  color: var(--good);
+}
+
+.grid {
+  display: flex;
+  flex-direction: column;
+}
+
+.cam-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+.cam-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.cam-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 10px 0;
+  border: 1px solid var(--line);
+}
+
+.badge {
+  font-size: 0.84rem;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.badge.good {
+  background: rgba(75, 227, 127, 0.14);
+  color: var(--good);
+}
+
+.badge.defective {
+  background: rgba(240, 82, 82, 0.16);
+  color: var(--bad);
+}
+
+.metrics {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.metrics p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.alerts {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+h3 {
+  margin: 0 0 10px;
+}
+
+.no-alert {
+  margin: 0;
+  color: var(--muted);
+}
+
+.alert-item {
+  border-left: 4px solid var(--bad);
+  background: rgba(240, 82, 82, 0.12);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.alert-item p,
+.alert-item small {
+  margin: 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics {
+    flex-direction: column;
+  }
+}

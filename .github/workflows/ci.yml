@@ -1,0 +1,57 @@
+name: Tyre Health CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  backend-ci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint check (syntax compile)
+        run: python -m compileall src
+
+      - name: Test model loading path
+        run: |
+          python -c "from src.model.predict import load_trained_model; m=load_trained_model('models/tyre_model.h5', fail_on_missing=False); print('Model loading code path validated')"
+
+      - name: Verify API app import
+        run: |
+          python -c "from src.api.app import app; print(app.title)"
+
+  frontend-ci:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend/package.json
+
+      - name: Install frontend dependencies
+        run: npm install
+
+      - name: Build dashboard
+        run: npm run build
