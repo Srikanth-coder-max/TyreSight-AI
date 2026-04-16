@@ -1,6 +1,6 @@
 # Tyre Health Classification System
 
-## Hero
+## Description
 Tyre Health Classification System is an end-to-end computer vision pipeline that classifies tyre images as Good or Defective using TensorFlow and OpenCV. It is designed for real-time inspection, developer-side performance gating, and edge deployment with TFLite artifacts for in-car or embedded installation.
 
 ## Tech Stack
